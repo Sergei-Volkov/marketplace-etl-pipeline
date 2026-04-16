@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="1420" viewBox="0 0 960 1420">
+  <defs>
+    <style>
+      .title { font: 700 30px Arial, sans-serif; fill: #111827; }
+      .label { font: 600 18px Arial, sans-serif; fill: #111827; }
+      .small { font: 500 14px Arial, sans-serif; fill: #4b5563; }
+      .center { text-anchor: middle; }
+      .box { fill: #eef4ff; stroke: #2563eb; stroke-width: 2.5; rx: 14; }
+      .decision { fill: #fff7ed; stroke: #ea580c; stroke-width: 2.5; }
+      .optional { fill: #ecfdf5; stroke: #059669; stroke-width: 2.5; rx: 14; }
+      .arrow { stroke: #4b5563; stroke-width: 3; fill: none; marker-end: url(#arrowhead); }
+    </style>
+    <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#4b5563" />
+    </marker>
+  </defs>
+
+  <text x="480" y="50" class="title center">Marketplace Pipeline Overview</text>
+
+  <rect x="280" y="90" width="400" height="70" class="box" />
+  <text x="480" y="132" class="label center">Load config</text>
+
+  <rect x="280" y="200" width="400" height="80" class="box" />
+  <text x="480" y="236" class="label center">Process source input</text>
+  <text x="480" y="258" class="small center">HTML / JSON / other marketplace data</text>
+
+  <rect x="280" y="320" width="400" height="80" class="box" />
+  <text x="480" y="356" class="label center">Extract meaningful fields</text>
+  <text x="480" y="378" class="small center">title, description, price, brand, rating, reviews</text>
+
+  <rect x="280" y="440" width="400" height="80" class="box" />
+  <text x="480" y="476" class="label center">Baseline ranking always</text>
+  <text x="480" y="498" class="small center">price, rating, reviews, freshness and other numeric signals</text>
+
+  <polygon points="480,565 670,645 480,725 290,645" class="decision" />
+  <text x="480" y="635" class="label center">Semantic theme ranking</text>
+  <text x="480" y="658" class="label center">enabled?</text>
+  <text x="480" y="684" class="small center">optional AI semantic boost</text>
+
+  <rect x="80" y="770" width="340" height="88" class="optional" />
+  <text x="250" y="806" class="label center">Add semantic AI score</text>
+  <text x="250" y="830" class="small center">theme-aware multilingual ranking</text>
+
+  <rect x="540" y="770" width="340" height="88" class="box" />
+  <text x="710" y="806" class="label center">Keep baseline ranking only</text>
+  <text x="710" y="830" class="small center">still outputs ranked processed records</text>
+
+  <rect x="280" y="900" width="400" height="88" class="box" />
+  <text x="480" y="938" class="label center">Save ranked records</text>
+  <text x="480" y="962" class="small center">warehouse table plus CSV export</text>
+
+  <polygon points="480,1055 650,1120 480,1185 310,1120" class="decision" />
+  <text x="480" y="1115" class="label center">Telegram configured?</text>
+  <text x="480" y="1140" class="small center">optional notification step</text>
+
+  <rect x="100" y="1245" width="310" height="88" class="optional" />
+  <text x="255" y="1281" class="label center">Send top records</text>
+  <text x="255" y="1305" class="small center">Telegram message with highest-ranked items</text>
+
+  <rect x="550" y="1245" width="310" height="88" class="box" />
+  <text x="705" y="1281" class="label center">Skip notification</text>
+  <text x="705" y="1305" class="small center">pipeline still completes successfully</text>
+
+  <line x1="480" y1="160" x2="480" y2="200" class="arrow" />
+  <line x1="480" y1="280" x2="480" y2="320" class="arrow" />
+  <line x1="480" y1="400" x2="480" y2="440" class="arrow" />
+  <line x1="480" y1="520" x2="480" y2="565" class="arrow" />
+
+  <line x1="290" y1="645" x2="250" y2="770" class="arrow" />
+  <line x1="670" y1="645" x2="710" y2="770" class="arrow" />
+
+  <line x1="250" y1="858" x2="420" y2="900" class="arrow" />
+  <line x1="710" y1="858" x2="540" y2="900" class="arrow" />
+
+  <line x1="480" y1="988" x2="480" y2="1055" class="arrow" />
+  <line x1="310" y1="1120" x2="255" y2="1245" class="arrow" />
+  <line x1="650" y1="1120" x2="705" y2="1245" class="arrow" />
+</svg>

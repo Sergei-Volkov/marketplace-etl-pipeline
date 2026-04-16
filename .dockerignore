@@ -1,0 +1,12 @@
+.venv/
+output/
+warehouse.db
+.env
+.env.*
+!.env.example
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.git/
+.gitignore

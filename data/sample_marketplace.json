@@ -1,0 +1,62 @@
+[
+  {
+    "id": "item-001",
+    "title": "Madoka Magica Accessory Set",
+    "description": "Premium anime accessory bundle with Madoka Magica theme.",
+    "category": "Accessories",
+    "brand": "OtakuCraft",
+    "price": 45.0,
+    "currency": "USD",
+    "stock": 120,
+    "listed_at": "2026-04-05T10:00:00Z",
+    "attributes": {
+      "theme": "Madoka Magica",
+      "type": "Collectible",
+      "material": "Enamel"
+    },
+    "metrics": {
+      "rating": 4.8,
+      "reviews": 112
+    }
+  },
+  {
+    "id": "item-002",
+    "title": "Modern Desk Lamp",
+    "description": "A stylish lamp for home office or studio.",
+    "category": "Home",
+    "brand": "BrightLight",
+    "price": 34.5,
+    "currency": "USD",
+    "stock": 72,
+    "listed_at": "2026-03-20T08:00:00Z",
+    "attributes": {
+      "theme": "Modern",
+      "type": "Home Decor",
+      "material": "Metal"
+    },
+    "metrics": {
+      "rating": 4.3,
+      "reviews": 54
+    }
+  },
+  {
+    "id": "item-003",
+    "title": "Magical Girl Cosplay Ribbon",
+    "description": "Premium ribbon accessory for cosplay with magical girl style.",
+    "category": "Costume",
+    "brand": "CosplayWorld",
+    "price": 18.0,
+    "currency": "USD",
+    "stock": 240,
+    "listed_at": "2026-04-10T14:30:00Z",
+    "attributes": {
+      "theme": "Magical Girl",
+      "type": "Costume Accessory",
+      "material": "Satin"
+    },
+    "metrics": {
+      "rating": 4.6,
+      "reviews": 88
+    }
+  }
+]

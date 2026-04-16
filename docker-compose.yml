@@ -1,0 +1,72 @@
+x-airflow-common: &airflow-common
+  build:
+    context: .
+  environment:
+    AIRFLOW__CORE__EXECUTOR: LocalExecutor
+    AIRFLOW__DATABASE__SQL_ALCHEMY_CONN: ${AIRFLOW_DB_CONN:-postgresql+psycopg2://airflow:airflow@postgres/airflow}
+    AIRFLOW__CORE__DAGS_FOLDER: /opt/airflow/dags
+    AIRFLOW__CORE__LOAD_EXAMPLES: "false"
+    AIRFLOW__CORE__FERNET_KEY: "temporary_fernet_key_change_me"
+    AIRFLOW__WEBSERVER__EXPOSE_CONFIG: "false"
+    PYTHONPATH: /opt/airflow
+    WAREHOUSE_URL: ${WAREHOUSE_URL:-postgresql+psycopg2://airflow:airflow@postgres/warehouse}
+    USE_AI: ${USE_AI:-false}
+    AI_MODEL: ${AI_MODEL:-text-embedding-3-small}
+    OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+    THEME_TERMS: ${THEME_TERMS:-}
+    LANGUAGE: ${LANGUAGE:-auto}
+    LIMIT: ${LIMIT:-100}
+    MIN_SCORE: ${MIN_SCORE:-0.0}
+    TELEGRAM_BOT_TOKEN: ${TELEGRAM_BOT_TOKEN:-}
+    TELEGRAM_CHAT_ID: ${TELEGRAM_CHAT_ID:-}
+    TELEGRAM_TOP_N: ${TELEGRAM_TOP_N:-10}
+    LOG_LEVEL: ${LOG_LEVEL:-INFO}
+    _AIRFLOW_WWW_USER_USERNAME: ${AIRFLOW_USERNAME:-airflow}
+    _AIRFLOW_WWW_USER_PASSWORD: ${AIRFLOW_PASSWORD:-airflow}
+  volumes:
+    - ./dags:/opt/airflow/dags
+    - ./scripts:/opt/airflow/scripts
+    - ./data:/opt/airflow/data
+    - ./output:/opt/airflow/output
+  depends_on:
+    postgres:
+      condition: service_healthy
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-airflow}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-airflow}
+      POSTGRES_DB: ${POSTGRES_DB:-airflow}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U airflow"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  airflow-init:
+    <<: *airflow-common
+    command: bash -cx "airflow db migrate"
+
+  webserver:
+    <<: *airflow-common
+    restart: unless-stopped
+    ports:
+      - "8080:8080"
+    command: api-server
+
+  scheduler:
+    <<: *airflow-common
+    restart: unless-stopped
+    command: scheduler
+
+  dag-processor:
+    <<: *airflow-common
+    restart: unless-stopped
+    command: dag-processor
+
+volumes:
+  postgres_data:
